@@ -1,10 +1,10 @@
 import pg from "pg";
-
-if (!process.env.DATABASE_URL) {
-  throw new Error("Missing environment variable: DATABASE_URL");
-}
+import { env } from "./env";
 
 export const db = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }, // required by Supabase
+  host: env.db.host,
+  port: env.db.port,
+  user: env.db.user,
+  password: env.db.password,
+  database: env.db.name,
 });
